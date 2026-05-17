@@ -1,0 +1,25 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.uv/
+uv.lock
+
+# only commit JSONLs needed for reproduction; ignore other run artifacts
+runs/test_scores/smoke.*
+runs/test_scores/*.csv
+runs/val_scores/*.csv
+runs/val_scores/*.meta.json
+
+# do not commit large downloaded data
+data/
+reference-crop*
+query-crop*
+
+# large reference PDFs — keep locally only
+docs/*.pdf
+
+.idea/
+.vscode/
+*.swp

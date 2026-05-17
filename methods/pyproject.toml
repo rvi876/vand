@@ -1,0 +1,39 @@
+[project]
+name = "kaputt-methods"
+version = "0.1.0"
+description = "Open-weight VLM scoring adapters for VAND 4.0 Retail OTS-VLM track"
+requires-python = ">=3.11"
+dependencies = [
+    "vand-utils",
+    "torch>=2.0",
+    "torchvision>=0.15",
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "Pillow>=9.4",
+    "tqdm>=4.64",
+    "pyyaml",
+    # Open-weight VLM stack (installed lazily — see individual adapters)
+    "transformers>=4.45",
+    "accelerate>=0.34",
+    "einops",
+    "sentencepiece",
+    # Gemini / OpenRouter VLM adapter
+    "openai>=1.50",
+    "tenacity>=9.0",
+    "pyarrow>=14.0",
+    "opencv-python-headless>=4.8",  # CLAHE / WB preprocessing + ECC alignment
+    "scikit-image>=0.22",  # SSIM heatmap for T3.1 red-circle overlay
+    # Optional but recommended for B200 throughput
+    # "vllm>=0.6",
+    # "flash-attn",
+]
+
+[tool.uv.sources]
+vand-utils = { workspace = true }
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/methods"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
